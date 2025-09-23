@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - MAES3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFC61B 0%, #000000 50%, #333333 100%);
+        }
+        .yellow-primary {
+            background-color: #FFC61B;
+            color: #000000;
+        }
+        .yellow-primary:hover {
+            background-color: #E6B218;
+            color: #000000;
+        }
+        .text-yellow-primary {
+            color: #FFC61B;
+        }
+        .border-yellow-primary {
+            border-color: #FFC61B;
+        }
+        .focus\:ring-yellow-primary:focus {
+            --tw-ring-color: rgba(255, 198, 27, 0.5);
+        }
+        .focus\:border-yellow-primary:focus {
+            --tw-border-opacity: 1;
+            border-color: #FFC61B;
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center py-8">
+    <div class="max-w-md w-full mx-4">
+        <!-- Logo y título -->
+        <div class="text-center mb-8">
+            <div class="inline-block bg-yellow-primary p-4 rounded-full mb-4 animate-float">
+                <i class="fas fa-graduation-cap text-4xl text-black"></i>
+            </div>
+            <h1 class="text-4xl font-bold text-white mb-2">MAES3</h1>
+            <p class="text-yellow-primary text-lg">Únete a la Revolución del Aprendizaje</p>
+        </div>
+
+        <!-- Mensajes -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-4 p-4 rounded-lg {% if message.tags == 'error' %}bg-red-100 border border-red-400 text-red-700{% else %}bg-yellow-100 border border-yellow-400 text-yellow-700{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Formulario de Registro -->
+        <div class="bg-white rounded-2xl shadow-2xl p-8">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Crear Cuenta</h2>
+            
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="{{ form.first_name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-user mr-2 text-yellow-primary"></i>Nombre
+                        </label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                            <div class="text-red-500 text-xs mt-1">{{ form.first_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="{{ form.last_name.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-user mr-2 text-yellow-primary"></i>Apellido
+                        </label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                            <div class="text-red-500 text-xs mt-1">{{ form.last_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-at mr-2 text-yellow-primary"></i>Usuario
+                    </label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-envelope mr-2 text-yellow-primary"></i>Email
+                    </label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="text-red-500 text-sm mt-1">{{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="{{ form.password1.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-lock mr-2 text-yellow-primary"></i>Contraseña
+                    </label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}
+                        <div class="text-red-500 text-sm mt-1">{{ form.password1.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label for="{{ form.password2.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-lock mr-2 text-yellow-primary"></i>Confirmar Contraseña
+                    </label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <div class="text-red-500 text-sm mt-1">{{ form.password2.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="w-full yellow-primary py-3 px-4 rounded-lg font-semibold text-black hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105 shadow-lg mt-6">
+                    <i class="fas fa-user-plus mr-2"></i>Crear Cuenta
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">¿Ya tienes una cuenta?</p>
+                <a href="{% url 'usuarios:login' %}" class="text-yellow-primary hover:text-yellow-600 font-semibold text-lg transition-colors">
+                    <i class="fas fa-sign-in-alt mr-1"></i>Iniciar sesión
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8">
+            <p class="text-white text-sm">&copy; 2025 MAES3 - Tu futuro comienza aquí</p>
+        </div>
+    </div>
+
+    <script>
+        // Animaciones de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            form.style.opacity = '0';
+            form.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                form.style.transition = 'all 0.6s ease';
+                form.style.opacity = '1';
+                form.style.transform = 'translateY(0)';
+            }, 300);
+
+            // Validación en tiempo real
+            const passwordFields = document.querySelectorAll('input[type="password"]');
+            passwordFields.forEach(field => {
+                field.addEventListener('input', function() {
+                    if (this.value.length > 0) {
+                        this.style.borderColor = '#FFC61B';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

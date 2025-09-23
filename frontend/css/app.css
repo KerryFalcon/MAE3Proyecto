@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS Variables */
+:root {
+  --primary-color: #FFC61B; /* MAES3 Yellow */
+  --secondary-color: #333333; /* MAES3 Gray */
+  --accent-color: #FFC61B; /* MAES3 Yellow */
+  --success-color: #10B981;
+  --error-color: #EF4444;
+  --warning-color: #FFC61B; /* MAES3 Yellow */
+  --background-color: #F8FAFC;
+  --card-background: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --border-color: #E5E7EB;
+  
+  /* MAES3 Brand Colors */
+  --maes3-yellow: #FFC61B;
+  --maes3-yellow-hover: #E6B218;
+  --maes3-black: #000000;
+  --maes3-gray: #333333;
+}
+
+/* Base Styles */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Custom Components */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 text-black font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  .btn-primary:hover { @apply bg-primary-600; }
+
+  .btn-secondary {
+    @apply bg-secondary-500 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  .btn-secondary:hover { @apply bg-secondary-600; }
+
+  .btn-success {
+    @apply bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+  .btn-success:hover { @apply bg-green-600; }
+
+  .card { @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6; }
+
+  .input-field { @apply w-full px-3 py-2 border border-gray-300 rounded-lg transition-all duration-200; }
+  .input-field:focus { @apply ring-2 ring-primary-500 border-transparent; }
+
+  /* Progress Bar Styles */
+  .progress-bar { @apply bg-gray-200 rounded-full h-2 overflow-hidden; }
+  .progress-fill { @apply h-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-300 ease-in-out; }
+
+  /* Learning Path Styles */
+  .learning-path { @apply relative bg-white rounded-lg border-2 border-transparent transition-all duration-200 cursor-pointer; }
+  .learning-path.active { @apply border-primary-500 bg-primary-50; }
+  .learning-path:hover { @apply border-primary-200; }
+
+  /* Module Card Styles */
+  .module-card { @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4 transition-shadow duration-200; }
+  .module-card.completed { @apply bg-green-50 border-green-100; }
+  .module-card.in-progress { @apply bg-yellow-50 border-yellow-200; }
+
+  /* Badge Styles */
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium; }
+  .badge-success { @apply bg-green-100 text-green-600; }
+  .badge-warning { @apply bg-yellow-100 text-yellow-800; }
+  .badge-info { @apply bg-primary-100 text-primary-800; }
+  .badge-error { @apply bg-red-100 text-red-600; }
+}
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .card {
+    @apply p-4;
+  }
+  
+  .btn-primary, .btn-secondary, .btn-success {
+    @apply w-full justify-center;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #0F172A;
+    --card-background: #1E293B;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --border-color: #334155;
+  }
+}
+
+/* ============================================
+   MAES3 CUSTOM STYLES 
+   ============================================ */
+
+/* MAES3 Gradient Background */
+.gradient-bg {
+  background: linear-gradient(135deg, #FFC61B 0%, #000000 50%, #333333 100%);
+}
+
+/* MAES3 Yellow Primary Button */
+.yellow-primary {
+  background-color: var(--maes3-yellow);
+  color: var(--maes3-black);
+}
+
+.yellow-primary:hover {
+  background-color: var(--maes3-yellow-hover);
+  color: var(--maes3-black);
+}
+
+/* MAES3 Yellow Text Color */
+.text-yellow-primary {
+  color: var(--maes3-yellow);
+}
+
+/* MAES3 Yellow Border */
+.border-yellow-primary {
+  border-color: var(--maes3-yellow);
+}
+
+/* MAES3 Yellow Focus Ring */
+.focus\:ring-yellow-primary:focus {
+  --tw-ring-color: rgba(255, 198, 27, 0.5);
+}
+
+/* MAES3 Yellow Focus Border */
+.focus\:border-yellow-primary:focus {
+  --tw-border-opacity: 1;
+  border-color: var(--maes3-yellow);
+}
+
+/* MAES3 Float Animation */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-20px); 
+  }
+}
+
+/* Font Awesome Icons Integration */
+.fas, .fa-solid {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+}
+
+/* MAES3 Input Fields */
+.maes3-input {
+  @apply w-full px-4 py-3 border border-gray-300 rounded-lg transition-colors;
+}
+
+.maes3-input:focus {
+  @apply ring-2 border-transparent;
+  --tw-ring-color: rgba(255, 198, 27, 0.5);
+  border-color: var(--maes3-yellow);
+}
+
+.maes3-input.error {
+  @apply border-red-500;
+}
+
+/* MAES3 Login Form Styles */
+.login-container {
+  @apply max-w-md w-full mx-4;
+}
+
+.login-card {
+  @apply bg-white rounded-2xl shadow-2xl p-8;
+}
+
+.login-title {
+  @apply text-2xl font-bold text-center text-gray-800 mb-6;
+}
+
+.login-button {
+  @apply w-full py-3 px-4 rounded-lg font-semibold text-black transition-all duration-300 transform shadow-lg disabled:opacity-50 disabled:cursor-not-allowed;
+  background-color: var(--maes3-yellow);
+}
+
+.login-button:hover:not(:disabled) {
+  background-color: var(--maes3-yellow-hover);
+  @apply scale-105;
+}
+
+/* MAES3 Brand Header */
+.brand-header {
+  @apply text-center mb-8;
+}
+
+.brand-logo {
+  @apply inline-block p-4 rounded-full mb-4;
+  background-color: var(--maes3-yellow);
+}
+
+.brand-title {
+  @apply text-4xl font-bold text-white mb-2;
+}
+
+.brand-subtitle {
+  @apply text-lg;
+  color: var(--maes3-yellow);
+}
+
+@layer components {
+  .message-success { @apply mb-4 p-4 rounded-lg bg-green-100 border border-green-400 text-green-600; }
+  .message-error { @apply mb-4 p-4 rounded-lg bg-red-100 border border-red-400 text-red-600; }
+  .message-warning { @apply mb-4 p-4 rounded-lg border border-yellow-400 text-yellow-700; }
+  .login-container {
+    @apply max-w-md w-full mx-4;
+  }
+  .login-card {
+    @apply bg-white rounded-2xl shadow-2xl p-8;
+  }
+  .login-title {
+    @apply text-2xl font-bold text-center text-gray-800 mb-6;
+  }
+  .login-button {
+    @apply w-full py-3 px-4 rounded-lg font-semibold text-black transition-all duration-300 transform shadow-lg disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: var(--maes3-yellow);
+  }
+  .login-button:hover:not(:disabled) {
+    background-color: var(--maes3-yellow-hover);
+    @apply scale-105;
+  }
+  .brand-header {
+    @apply text-center mb-8;
+  }
+  .brand-logo {
+    @apply inline-block p-4 rounded-full mb-4;
+    background-color: var(--maes3-yellow);
+  }
+  .brand-title {
+    @apply text-4xl font-bold text-white mb-2;
+  }
+  .brand-subtitle {
+    @apply text-lg;
+    color: var(--maes3-yellow);
+  }
+  .maes3-input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg transition-colors;
+  }
+  .maes3-input:focus {
+    @apply ring-2 border-transparent;
+    --tw-ring-color: rgba(255, 198, 27, 0.5);
+    border-color: var(--maes3-yellow);
+  }
+  .maes3-input.error {
+    @apply border-red-500;
+  }
+}

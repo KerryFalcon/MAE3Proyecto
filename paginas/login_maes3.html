@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAES3 - Iniciar Sesión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #FFC61B 0%, #000000 50%, #333333 100%) !important;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+        
+        .login-container {
+            max-width: 28rem;
+            width: 90%;
+            margin: 0 1rem;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo-circle {
+            display: inline-block;
+            background-color: #FFC61B;
+            border-radius: 50%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            animation: maes3Float 6s ease-in-out infinite;
+        }
+        
+        .logo-icon {
+            font-size: 2.25rem;
+            color: #000000;
+        }
+        
+        .main-title {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.125rem;
+            color: #FFC61B;
+        }
+        
+        .form-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            padding: 2rem;
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        
+        .label-icon {
+            color: #FFC61B;
+            margin-right: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            border-color: #FFC61B;
+            box-shadow: 0 0 0 3px rgba(255, 198, 27, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #ef4444;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .remember-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .remember-checkbox {
+            margin-right: 0.5rem;
+            accent-color: #FFC61B;
+        }
+        
+        .remember-label {
+            font-size: 0.875rem;
+            color: #374151;
+            cursor: pointer;
+        }
+        
+        .submit-button {
+            width: 100%;
+            background-color: #FFC61B;
+            color: #000000;
+            font-weight: bold;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .submit-button:hover {
+            background-color: #e6b219;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 198, 27, 0.4);
+        }
+        
+        .submit-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        
+        .message.success {
+            background-color: #dcfce7;
+            border: 1px solid #16a34a;
+            color: #166534;
+        }
+        
+        .message.error {
+            background-color: #fee2e2;
+            border: 1px solid #dc2626;
+            color: #b91c1c;
+        }
+        
+        @keyframes maes3Float {
+            0%, 100% { 
+                transform: translateY(0px); 
+            }
+            50% { 
+                transform: translateY(-20px); 
+            }
+        }
+        
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo y título -->
+        <div class="logo-section">
+            <div class="logo-circle">
+                <i class="fas fa-graduation-cap logo-icon"></i>
+            </div>
+            <h1 class="main-title">MAES3</h1>
+            <p class="subtitle">Plataforma de Aprendizaje Personalizado</p>
+        </div>
+
+        <!-- Mensajes -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {% if message.tags == 'error' %}error{% else %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Formulario de Login -->
+        <div class="form-card">
+            <h2 class="form-title">Iniciar Sesión</h2>
+            
+            <form method="post" id="loginForm">
+                {% csrf_token %}
+                
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user label-icon"></i>Usuario
+                    </label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-input {% if form.username.errors %}error{% endif %}"
+                        placeholder="Nombre de usuario"
+                        required
+                        value="{{ form.username.value|default:'' }}"
+                    />
+                    {% if form.username.errors %}
+                        <div class="error-message">{{ form.username.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock label-icon"></i>Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-input {% if form.password.errors %}error{% endif %}"
+                        placeholder="Tu contraseña"
+                        required
+                    />
+                    {% if form.password.errors %}
+                        <div class="error-message">{{ form.password.errors.0 }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Remember me -->
+                <div class="remember-section">
+                    <input
+                        type="checkbox"
+                        id="remember"
+                        name="remember"
+                        class="remember-checkbox"
+                    />
+                    <label for="remember" class="remember-label">Recordarme</label>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="submit-button" id="submitBtn">
+                    <i class="fas fa-sign-in-alt" id="submitIcon"></i>
+                    <span id="submitText">Iniciar Sesión</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Agregar interactividad básica
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            const submitBtn = document.getElementById('submitBtn');
+            const submitIcon = document.getElementById('submitIcon');
+            const submitText = document.getElementById('submitText');
+            
+            submitBtn.disabled = true;
+            submitIcon.className = 'fas fa-spinner spinner';
+            submitText.textContent = 'Iniciando...';
+        });
+        
+        console.log('🎉 MAES3 Login HTML - Cargado correctamente');
+        console.log('✅ Fondo degradado: amarillo → negro → gris');
+        console.log('✅ Colores de marca: #FFC61B (amarillo), #000000 (negro)');
+    </script>
+</body>
+</html>

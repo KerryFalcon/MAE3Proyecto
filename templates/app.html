@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{{ title|default:"Maes3 - Plataforma de Aprendizaje Personalizada" }}</title>
+    
+    <!-- Favicon intentionally omitted in dev to avoid 404; add later if needed -->
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="{{ description|default:"Maes3 es una plataforma de aprendizaje personalizada que utiliza inteligencia artificial para crear rutas de estudio adaptadas a tus necesidades y objetivos." }}">
+    <meta name="keywords" content="aprendizaje, educación, personalizado, inteligencia artificial, cursos online, programación, matemáticas, música, diseño">
+    <meta name="author" content="Maes3">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ title|default:"Maes3 - Plataforma de Aprendizaje Personalizada" }}">
+    <meta property="og:description" content="{{ description|default:"Aprende de manera personalizada con rutas de estudio diseñadas por IA" }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title|default:"Maes3 - Plataforma de Aprendizaje Personalizada" }}">
+    <meta name="twitter:description" content="{{ description|default:"Aprende de manera personalizada con rutas de estudio diseñadas por IA" }}">
+    
+    <!-- Progressive Web App -->
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Maes3">
+    
+    <!-- CSS/JS via Vite manifest -->
+    {% load static %}
+    {% load vite %}
+    {% vite 'frontend/js/app.js' %}
+    
+    <!-- Additional head content -->
+    {% if additional_head %}{{ additional_head|safe }}{% endif %}
+</head>
+<body class="font-sans antialiased bg-gray-50">
+    <!-- App Container -->
+    <div id="app" data-page='{{ page|safe }}'></div>
+    <script id="__inertia_page__" type="application/json">{{ page|safe }}</script>
+    
+    <!-- Loading Spinner (shown while app loads) -->
+    <div id="loading-spinner" class="fixed inset-0 bg-white flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+            <p class="text-gray-600">Cargando Maes3...</p>
+        </div>
+    </div>
+    
+    <!-- JavaScript via Vite manifest is included above by {% vite %} -->
+    
+    <!-- Hide loading spinner once app is loaded -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const spinner = document.getElementById('loading-spinner');
+            setTimeout(() => {
+                spinner.style.display = 'none';
+            }, 1000);
+        });
+    </script>
+    
+    <!-- Service Worker disabled in development -->
+    
+    <!-- Analytics (add your tracking code here) -->
+    {% if not debug %}
+    <!-- Google Analytics or other analytics code -->
+    {% endif %}
+</body>
+</html>

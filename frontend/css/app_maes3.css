@@ -1,0 +1,26 @@
+/* MAES3 custom overrides (restored)
+   This file intentionally contains light, non-Tailwind CSS so it can be safely layered over Tailwind.
+   Add any additional project-specific tweaks here. */
+
+:root {
+  --maes3-yellow: #FFC61B;
+  --maes3-yellow-hover: #E6B218;
+  --maes3-black: #000000;
+  --maes3-gray: #333333;
+}
+
+/* Brand helpers */
+.maes3-text-yellow { color: var(--maes3-yellow); }
+.maes3-bg-yellow { background-color: var(--maes3-yellow); }
+.maes3-bg-yellow:hover { background-color: var(--maes3-yellow-hover); }
+
+/* Subtle card shadow tweak */
+.maes3-card {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  border-radius: 0.75rem;
+}
+
+/* Gradient background utility */
+.maes3-gradient {
+  background: linear-gradient(135deg, #FFC61B 0%, #000000 50%, #333333 100%);
+}

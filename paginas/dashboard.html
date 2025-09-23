@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MAES3</title>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    
+    <!-- Compiled CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'dist/assets/app-677577be.css' %}">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFC61B 0%, #000000 50%, #333333 100%);
+        }
+        .yellow-primary {
+            background-color: #FFC61B;
+            color: #000000;
+        }
+        .yellow-primary:hover {
+            background-color: #E6B218;
+            color: #000000;
+        }
+        .text-yellow-primary {
+            color: #FFC61B;
+        }
+        .border-yellow-primary {
+            border-color: #FFC61B;
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #FFC61B !important;
+            text-shadow: 0 0 8px rgba(255, 198, 27, 0.5);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFC61B;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Loading Spinner -->
+    <div id="loading" class="fixed inset-0 bg-white flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-b-4 border-yellow-primary mx-auto mb-4"></div>
+            <div class="bg-yellow-primary p-3 rounded-full mb-4 animate-bounce">
+                <i class="fas fa-graduation-cap text-2xl text-black"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-black mb-2">MAES3</h2>
+            <p class="text-gray-600">Cargando tu experiencia de aprendizaje...</p>
+        </div>
+    </div>
+
+    <!-- Vue App Container -->
+    <div id="app"></div>
+
+    <!-- Compiled JavaScript -->
+    <script src="{% static 'dist/assets/app-d5b9ee29.js' %}"></script>
+    
+    <!-- Initialize App -->
+    <script>
+        // Hide loading spinner once Vue is mounted
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait a bit for Vue to mount, then hide spinner
+            setTimeout(() => {
+                const loading = document.getElementById('loading');
+                if (loading) {
+                    loading.style.opacity = '0';
+                    setTimeout(() => loading.remove(), 300);
+                }
+            }, 1000);
+        });
+
+        // Add CSRF token to axios defaults
+        if (window.axios) {
+            const token = document.querySelector('meta[name="csrf-token"]');
+            if (token) {
+                window.axios.defaults.headers.common['X-CSRFToken'] = token.getAttribute('content');
+            }
+        }
+    </script>
+</body>
+</html>
