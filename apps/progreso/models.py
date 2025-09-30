@@ -1,12 +1,12 @@
-from djongo import models
+from django.db import models
 from django.utils import timezone
 from django.db.models import JSONField
 
 
 class UserProgress(models.Model):
     """Track user progress through individual lessons"""
-    user = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='progress')
-    lesson = models.ForeignKey('learning_paths.Lesson', on_delete=models.CASCADE, related_name='user_progress')
+    user = models.ForeignKey('usuarios.User', on_delete=models.CASCADE, related_name='progress')
+    lesson = models.ForeignKey('rutas_aprendizaje.Lesson', on_delete=models.CASCADE, related_name='user_progress')
     
     # Progress Status
     STATUS_CHOICES = [
@@ -92,7 +92,7 @@ class UserProgress(models.Model):
     
     def _update_path_progress(self):
         """Update the user's learning path progress"""
-        from apps.learning_paths.models import UserLearningPath
+        from apps.rutas_aprendizaje.models import UserLearningPath
         
         try:
             user_path = UserLearningPath.objects.get(
@@ -106,7 +106,7 @@ class UserProgress(models.Model):
 
 class WeeklyGoal(models.Model):
     """Weekly learning goals and progress tracking"""
-    user = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='weekly_goals')
+    user = models.ForeignKey('usuarios.User', on_delete=models.CASCADE, related_name='weekly_goals')
     week_start = models.DateField()  # Monday of the week
     
     # Goal Metrics
@@ -200,7 +200,7 @@ class WeeklyGoal(models.Model):
 
 class LearningSession(models.Model):
     """Track individual learning sessions"""
-    user = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='learning_sessions')
+    user = models.ForeignKey('usuarios.User', on_delete=models.CASCADE, related_name='learning_sessions')
     
     # Session Details
     start_time = models.DateTimeField()
@@ -208,8 +208,8 @@ class LearningSession(models.Model):
     duration = models.IntegerField(default=0)  # Minutes
     
     # Content Covered
-    lessons_completed = models.ManyToManyField('learning_paths.Lesson', blank=True)
-    modules_started = models.ManyToManyField('learning_paths.Module', blank=True)
+    lessons_completed = models.ManyToManyField('rutas_aprendizaje.Lesson', blank=True)
+    modules_started = models.ManyToManyField('rutas_aprendizaje.Module', blank=True)
     
     # Performance Metrics
     total_points_earned = models.IntegerField(default=0)
@@ -284,7 +284,7 @@ class Achievement(models.Model):
 
 class UserAchievement(models.Model):
     """Track user's unlocked achievements"""
-    user = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='achievements')
+    user = models.ForeignKey('usuarios.User', on_delete=models.CASCADE, related_name='achievements')
     achievement = models.ForeignKey(Achievement, on_delete=models.CASCADE, related_name='user_achievements')
     
     # Achievement Details

@@ -1,4 +1,4 @@
-from djongo import models
+from django.db import models
 from django.utils import timezone
 
 
@@ -58,7 +58,7 @@ class LearningPath(models.Model):
     completion_rate = models.FloatField(default=0.0)
     
     # Metadata
-    created_by = models.ForeignKey('users.User', on_delete=models.SET_NULL, null=True, blank=True)
+    created_by = models.ForeignKey('usuarios.User', on_delete=models.SET_NULL, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     
@@ -164,7 +164,7 @@ class Lesson(models.Model):
 
 class UserLearningPath(models.Model):
     """User enrollment and progress in learning paths"""
-    user = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='enrolled_paths')
+    user = models.ForeignKey('usuarios.User', on_delete=models.CASCADE, related_name='enrolled_paths')
     learning_path = models.ForeignKey(LearningPath, on_delete=models.CASCADE, related_name='enrollments')
     
     # Enrollment Status
@@ -205,7 +205,7 @@ class UserLearningPath(models.Model):
     
     def update_progress(self):
         """Update progress percentage based on completed lessons"""
-        from apps.progress.models import UserProgress
+        from apps.progreso.models import UserProgress
         
         total_lessons = self.learning_path.total_lessons
         if total_lessons == 0:
@@ -230,7 +230,7 @@ class UserLearningPath(models.Model):
 
 class PathReview(models.Model):
     """User reviews for learning paths"""
-    user = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='path_reviews')
+    user = models.ForeignKey('usuarios.User', on_delete=models.CASCADE, related_name='path_reviews')
     learning_path = models.ForeignKey(LearningPath, on_delete=models.CASCADE, related_name='reviews')
     
     # Review Content

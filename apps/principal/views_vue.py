@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from inertia import render as inertia_render
 
 def home(request):
-    """Redirect to dashboard if authenticated, otherwise to login"""
+    
     if request.user.is_authenticated:
         return redirect('principal:dashboard')
     return redirect('usuarios:login')

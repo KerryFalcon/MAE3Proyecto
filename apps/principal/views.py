@@ -19,12 +19,12 @@ def dashboard(request):
             'email': request.user.email,
         }
     }
-    # Render the Vue page component 'Dashboard.vue'
+    
     return inertia_render(request, 'Dashboard', props=initial_props)
 
 @login_required(login_url='/auth/login/')
 def dashboard_data(request):
-    # Sample data - in a real app, this would come from the database
+    
     user_data = {
         'id': request.user.id,
         'username': request.user.username,
